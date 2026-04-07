@@ -9,7 +9,6 @@ def autodiscover():
     Autodiscover `tasks.py` files in much the same way Django admin discovers `admin.py`
 
     """
-    import imp
     from django.conf import settings
 
     for app in settings.INSTALLED_APPS:
