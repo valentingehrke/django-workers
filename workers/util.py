@@ -2,9 +2,7 @@ import logging
 
 from importlib import import_module
 
-
 log = logging.getLogger(__name__)
-
 
 def autodiscover():
     """
@@ -16,17 +14,8 @@ def autodiscover():
 
     for app in settings.INSTALLED_APPS:
         try:
-            app_path = import_module(app).__path__
-        except (AttributeError, ImportError):
-            continue
+            import_module("%s.tasks" % app)
 
-        try:
-            imp.find_module('tasks', app_path)
+            log.debug('discovered {0}.tasks'.format(app))
         except ImportError:
             continue
-        except Exception as e:
-            log.error('failed to autodiscover {0}: does it have an __init__.py file?'.format(app))
-            continue
-
-        log.debug('discovered {0}.tasks'.format(app))
-        import_module("%s.tasks" % app)
